@@ -15,7 +15,7 @@ printf '#!/bin/sh\nexec /usr/bin/python3 /usr/share/reddragon-keyboard/k708_gui.
 chmod 755 "$root/usr/bin/reddragon-keyboard"
 cat > "$root/DEBIAN/control" <<C
 Package: reddragon-keyboard
-Version: 1.0
+Version: 1.1
 Architecture: all
 Maintainer: Mo3ty <58654998+mohammedmoaty@users.noreply.github.com>
 Depends: python3 (>= 3.10), python3-gi, python3-pil, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), pipewire-bin

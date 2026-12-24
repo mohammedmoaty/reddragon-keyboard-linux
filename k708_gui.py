@@ -59,6 +59,7 @@ window.k708 { color: #f5f5f7; background-color: #0c0c10; background-size: cover;
 }
 .k708 button.pill.suggested-action:hover { background-image: linear-gradient(to bottom, #f02c39, #c4111d); }
 .k708 .soft { color: alpha(white, .78); }
+.k708 .footer-glass { background-color: alpha(black, .38); border-top: 1px solid alpha(white, .10); padding: 9px 12px; }
 .k708 .copyright { font-size: 12px; color: alpha(white, .7); }
 """
 
@@ -315,19 +316,22 @@ class Window(Adw.ApplicationWindow):
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, css_classes=["sidebar-glass"])
         side.set_size_request(230, -1)
         for w in (Gtk.Image(file=str(ASSETS / "redragon-logo.png"), pixel_size=120, margin_top=14), self.nav,
-                  Gtk.Box(vexpand=True), self.profile_label, self.profiles, self.lang_box,
-                  Gtk.Label(label=COPYRIGHT, wrap=True, justify=Gtk.Justification.CENTER, margin_start=12,
-                            margin_end=12, margin_bottom=14, css_classes=["copyright"])):
+                  Gtk.Box(vexpand=True), self.profile_label, self.profiles, self.lang_box):
             side.append(w)
+        self.lang_box.set_margin_bottom(16)
 
         self.toasts = Adw.ToastOverlay(child=self.stack)
         view = Adw.ToolbarView(content=self.toasts, hexpand=True)
         view.add_top_bar(head)
         view.add_top_bar(self.banner)
-        body = Gtk.Box()
+        body = Gtk.Box(vexpand=True)
         body.append(Gtk.WindowHandle(child=side))
         body.append(view)
-        self.set_content(body)
+        self.footer = Gtk.Label(label=COPYRIGHT, hexpand=True, css_classes=["copyright", "footer-glass"])
+        whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        whole.append(body)
+        whole.append(self.footer)
+        self.set_content(whole)
         self.connect("close-request", self.on_close)
         typed = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         typed.connect("key-pressed", lambda _, v, code, s: self.record_key(code, True))
