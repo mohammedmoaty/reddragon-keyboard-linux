@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=RedDragon Keyboard
+Name[ar]=RedDragon Keyboard
+Comment=Screen pictures and lighting for the Redragon K708
+Comment[ar]=صور الشاشة والإضاءة للوحة المفاتيح K708
+Exec=/usr/bin/reddragon-keyboard
+Icon=io.github.k708ctl
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;rgb;redragon;
+StartupWMClass=io.github.k708ctl

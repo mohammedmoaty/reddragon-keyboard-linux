@@ -1,0 +1,24 @@
+name: test
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download -p '*.deb'
+      - run: sudo apt-get update -q && sudo apt-get install -qy ./RedDragon-Keyboard-Linux.deb xvfb xauth imagemagick x11-apps
+      - run: for t in test_*.py; do /usr/bin/python3 $t || exit 1; done
+      - name: open the installed app
+        run: |
+          cat > open.sh <<'S'
+          reddragon-keyboard > app.log 2>&1 & p=$!
+          sleep 12; import -window root app.png
+          kill -0 $p && echo STILL-RUNNING; cat app.log
+          S
+          GSK_RENDERER=cairo dbus-run-session xvfb-run -s '-screen 0 1100x800x24' sh open.sh | tee out.txt; grep -q STILL-RUNNING out.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: linux, path: app.png}
