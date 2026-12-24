@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Every text in the window, in English and Arabic."""
 import json, os
 from pathlib import Path

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright © 2026 Mo3ty. All rights reserved.
 # Builds the installable package: packaging/build_deb.sh OUTPUT.deb
 set -eu
 cd "$(dirname "$0")/.."
@@ -11,11 +12,14 @@ install -m644 assets/icon.png assets/redragon-logo.png "$app/assets/"
 install -Dm644 70-k708.rules "$root/usr/lib/udev/rules.d/70-k708.rules"
 install -Dm644 packaging/io.github.k708ctl.desktop "$root/usr/share/applications/io.github.k708ctl.desktop"
 install -Dm644 packaging/icon-512.png "$root/usr/share/icons/hicolor/512x512/apps/io.github.k708ctl.png"
+install -d "$root/usr/share/doc/reddragon-keyboard"
+cat LICENSE THIRD-PARTY.md > "$root/usr/share/doc/reddragon-keyboard/copyright"
+chmod 644 "$root/usr/share/doc/reddragon-keyboard/copyright"
 printf '#!/bin/sh\nexec /usr/bin/python3 /usr/share/reddragon-keyboard/k708_gui.py "$@"\n' > "$root/usr/bin/reddragon-keyboard"
 chmod 755 "$root/usr/bin/reddragon-keyboard"
 cat > "$root/DEBIAN/control" <<C
 Package: reddragon-keyboard
-Version: 1.1
+Version: 1.2
 Architecture: all
 Maintainer: Mo3ty <58654998+mohammedmoaty@users.noreply.github.com>
 Depends: python3 (>= 3.10), python3-gi, python3-pil, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), pipewire-bin

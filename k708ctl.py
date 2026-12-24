@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright © 2026 Mo3ty. All rights reserved.
 """k708ctl - lighting control for the Redragon K708 (USB 320f:511b, wired) on Linux.
 
 Speaks the vendor HID protocol ("Evision V2") over /dev/hidraw. No dependencies.

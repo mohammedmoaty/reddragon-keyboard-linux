@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Key functions, macros, profiles and sound lights; simulated keyboard only."""
 import math, socket, sys, tempfile, time, unittest
 from pathlib import Path

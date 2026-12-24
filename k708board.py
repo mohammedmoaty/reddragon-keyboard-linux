@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Key settings, clock and identity of the Redragon K708 (wired).
 
 Config bytes, named after the Windows app's own fields, relative to the active profile:

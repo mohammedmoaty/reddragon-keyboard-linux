@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """One colour per key on the Redragon K708. The keyboard keeps 128 RGB triples, one per LED.
 
 LED = row * 16 + column; confirmed by the key map (command 07) and LED table (1b) read from the keyboard.

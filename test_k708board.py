@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Key settings, clock and texts; simulated keyboard only."""
 import datetime, socket, string, unittest
 from unittest import mock

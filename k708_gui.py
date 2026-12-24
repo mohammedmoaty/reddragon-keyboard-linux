@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright © 2026 Mo3ty. All rights reserved.
 """GTK window for the Redragon K708 (wired): screen pictures, lighting, keys and info."""
 import json, os, sys, threading, time
 from pathlib import Path

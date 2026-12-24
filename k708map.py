@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """What each key does, and macros, on the Redragon K708.
 
 Key map: 128 codes of 3 bytes per profile, same key order as the LEDs (see k708keys), profile n at n * 0x180.

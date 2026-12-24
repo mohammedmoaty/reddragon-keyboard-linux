@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Lights that follow the computer's sound: a bar per group of columns, like the Windows app's audio mode.
 
 The frames go to the keyboard's live-colour command and are not stored; only the lighting mode is changed,

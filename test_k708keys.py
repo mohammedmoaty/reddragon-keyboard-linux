@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Per-key colours, simulated keyboard only."""
 import json, socket, tempfile, unittest
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Screen upload against a simulated keyboard; never touches real hardware."""
 import socket, tempfile, threading, unittest
 from pathlib import Path

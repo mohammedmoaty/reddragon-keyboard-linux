@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Runs against a simulated keyboard; never touches real hardware."""
 import json, os, socket, tempfile, threading, unittest
 from pathlib import Path

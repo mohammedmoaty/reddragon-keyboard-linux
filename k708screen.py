@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Screen support for the Redragon K708 (240x135 TFT, wired).
 
   k708screen.py info                          screen size and current settings (read only)
