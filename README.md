@@ -1,4 +1,4 @@
-# RedDragon Keyboard for Linux
+# RedDragon Keyboard – Redragon K708 Keyboard Software for Linux
 
 Controls the Redragon K708 (USB cable): screen pictures and GIFs, lighting, key colors, key functions, macros, profiles and the clock. Arabic and English.
 
